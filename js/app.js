@@ -42,12 +42,19 @@ lista.addEventListener("click", (e) => {
 
     if (e.target.classList.contains("completar")) {
 
-        e.target.parentElement.classList.add("completada");
-        e.target.disabled = true;
+    const tarea = e.target.parentElement;
 
-        actualizarProgreso();
+    tarea.classList.toggle("completada");
 
+    if (tarea.classList.contains("completada")) {
+        e.target.textContent = "Desmarcar";
+    } else {
+        e.target.textContent = "Completar";
     }
+
+    actualizarProgreso();
+
+}
 
     if (e.target.classList.contains("eliminar")) {
 
