@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de tareas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
 
@@ -20,6 +22,15 @@
         </div>
 
         <p id="porcentaje">0 % completado</p>
+
+        <div class="registro">
+            <input type="text" id="campo-tarea" placeholder="Escribe una tarea...">
+            <button id="agregar">Agregar</button>
+        </div>
+
+        <p id="error"></p>
+
+        <ul id="lista-tareas"></ul>
 
     </main>
 
