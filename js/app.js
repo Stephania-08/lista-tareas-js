@@ -5,6 +5,7 @@ const lista = document.querySelector("#lista-tareas");
 const contadores = document.querySelector("#contadores");
 const progreso = document.querySelector("#progreso");
 const porcentaje = document.querySelector("#porcentaje");
+const listaVacia = document.querySelector("#lista-vacia");
 
 agregar.addEventListener("click", () => {
 
@@ -42,19 +43,19 @@ lista.addEventListener("click", (e) => {
 
     if (e.target.classList.contains("completar")) {
 
-    const tarea = e.target.parentElement;
+        const tarea = e.target.parentElement;
 
-    tarea.classList.toggle("completada");
+        tarea.classList.toggle("completada");
 
-    if (tarea.classList.contains("completada")) {
-        e.target.textContent = "Desmarcar";
-    } else {
-        e.target.textContent = "Completar";
+        if (tarea.classList.contains("completada")) {
+            e.target.textContent = "Desmarcar";
+        } else {
+            e.target.textContent = "Completar";
+        }
+
+        actualizarProgreso();
+
     }
-
-    actualizarProgreso();
-
-}
 
     if (e.target.classList.contains("eliminar")) {
 
@@ -83,6 +84,12 @@ function actualizarProgreso() {
     progreso.style.width = avance + "%";
 
     porcentaje.textContent = avance + " % completado";
+
+    if (total === 0) {
+        listaVacia.style.display = "block";
+    } else {
+        listaVacia.style.display = "none";
+    }
 
 }
 

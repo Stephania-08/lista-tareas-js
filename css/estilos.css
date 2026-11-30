@@ -127,3 +127,8 @@ button:disabled {
         flex-basis: 100%;
     }
 }
+
+#lista-vacia {
+    text-align: center;
+    color: #777777;
+}
