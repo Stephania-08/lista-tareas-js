@@ -34,6 +34,8 @@ agregar.addEventListener("click", () => {
     campo.value = "";
     error.textContent = "";
 
+    actualizarProgreso();
+
 });
 
 lista.addEventListener("click", (e) => {
@@ -43,12 +45,36 @@ lista.addEventListener("click", (e) => {
         e.target.parentElement.classList.add("completada");
         e.target.disabled = true;
 
+        actualizarProgreso();
+
     }
 
     if (e.target.classList.contains("eliminar")) {
 
         e.target.parentElement.remove();
 
+        actualizarProgreso();
+
     }
 
 });
+
+function actualizarProgreso() {
+
+    const total = lista.children.length;
+    const completadas = lista.querySelectorAll(".completada").length;
+    const pendientes = total - completadas;
+
+    let avance = 0;
+
+    if (total > 0) {
+        avance = Math.round((completadas / total) * 100);
+    }
+
+    contadores.textContent = `Total: ${total} | Completadas: ${completadas} | Pendientes: ${pendientes}`;
+
+    progreso.style.width = avance + "%";
+
+    porcentaje.textContent = avance + " % completado";
+
+}
