@@ -1,0 +1,129 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    margin: 0;
+    padding: 20px;
+}
+
+.contenedor {
+    max-width: 600px;
+    width: 100%;
+    margin: auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+}
+
+#contadores {
+    text-align: center;
+}
+
+.barra-progreso {
+    width: 100%;
+    height: 20px;
+    background-color: #dddddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progreso {
+    width: 0%;
+    height: 100%;
+    background-color: #4caf50;
+}
+
+#porcentaje {
+    text-align: center;
+}
+
+.registro {
+    display: flex;
+    gap: 10px;
+}
+
+#campo-tarea {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+#agregar {
+    background-color: #2196f3;
+}
+
+#error {
+    color: red;
+}
+
+#lista-tareas {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #eeeeee;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.completar {
+    background-color: #4caf50;
+}
+
+.eliminar {
+    background-color: #f44336;
+}
+
+.completada {
+    background-color: #d4edda;
+}
+
+.completada span {
+    text-decoration: line-through;
+}
+
+button:disabled {
+    background-color: #aaaaaa;
+    cursor: default;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    li {
+        flex-wrap: wrap;
+    }
+
+    li span {
+        flex-basis: 100%;
+    }
+}
