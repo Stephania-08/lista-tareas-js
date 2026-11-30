@@ -78,3 +78,11 @@ function actualizarProgreso() {
     porcentaje.textContent = avance + " % completado";
 
 }
+
+campo.addEventListener("keydown", (e) => {
+
+    if (e.key === "Enter") {
+        agregar.click();
+    }
+
+});
