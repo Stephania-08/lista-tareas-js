@@ -35,3 +35,20 @@ agregar.addEventListener("click", () => {
     error.textContent = "";
 
 });
+
+lista.addEventListener("click", (e) => {
+
+    if (e.target.classList.contains("completar")) {
+
+        e.target.parentElement.classList.add("completada");
+        e.target.disabled = true;
+
+    }
+
+    if (e.target.classList.contains("eliminar")) {
+
+        e.target.parentElement.remove();
+
+    }
+
+});
